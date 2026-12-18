@@ -8,7 +8,7 @@ enum layers {
     _MEDIA = 0,
     _NUMPAD,
     _MOUSE,
-    _LAYERS,
+    _MISC,
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -30,25 +30,25 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_P7,   KC_P8,   KC_P9,   KC_PPLS,
         KC_P4,   KC_P5,   KC_P6,   KC_PERC,
         KC_P1,   KC_P2,   KC_P3,   KC_EQL,
-        KC_P0,LT(_MOUSE,KC_P00),KC_PDOT,LT(_LAYERS,KC_PENT)
+        KC_P0,LT(_MOUSE,KC_P00),KC_PDOT,LT(_MISC,KC_PENT)
     ),
     /*
      * ┌───┬───┬───┬───┐
      * │   │   │   │   │
-     * ├───┼───┼───┼───┤
-     * │   │   │   │   │
-     * ├───┼───┼───┼───┤
-     * │   │   │   │   │
-     * ┌───┬───┐───┼───┤
+     * ┌───┬───┬───┬───┐
+     * │HTG│HCT│HCD│HCU│
+     * └───┴───┼───┼───┤
+     * │   │   │HWP│HWN│
+     * ┌───┬───┼───┴───┘
      * │NUM│MED│   │   │
      * └───┴───┘───┼───┤
      * │   │   │   │   │
      * └───┴───┴───┴───┘
      */
-    [_LAYERS] = LAYOUT_ortho_5x4(
+    [_MISC] = LAYOUT_ortho_5x4(
         _______, _______, _______, _______,
-        _______, _______, _______, _______,
-        _______, _______, _______, _______,
+        HF_TOGG, HF_CONT, HF_COND, HF_CONU,
+        _______, _______, HF_PREV, HF_NEXT,
         TO(_NUMPAD),TO(_MEDIA),_______,_______,
         _______, _______, _______, _______
     ),
@@ -70,7 +70,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LBRC, KC_UP  , KC_RBRC, KC_VOLU,
         KC_LEFT, KC_DOWN, KC_RGHT, KC_VOLD,
         KC_MPRV, KC_MPLY, KC_MNXT, KC_MUTE,
-        MT(MOD_LSFT, KC_SPC),LT(_MOUSE,_______),MT(MOD_LGUI, S(KC_P)),LT(_LAYERS,KC_ENT)
+        MT(MOD_LSFT, KC_SPC),LT(_MOUSE,_______),MT(MOD_LGUI, S(KC_P)),LT(_MISC,KC_ENT)
     ),
     /*
      * ┌───┌───┐───┬───┐
